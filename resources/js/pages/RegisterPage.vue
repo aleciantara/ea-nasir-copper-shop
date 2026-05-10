@@ -63,7 +63,7 @@
             <p v-if="error" class="text-sm text-red-700">{{ error }}</p>
 
             <button
-                class="w-full rounded-md bg-copper-600 px-4 py-2 text-sm font-semibold text-white hover:bg-copper-500 disabled:opacity-60"
+                class="w-full rounded-md bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-900/25 transition hover:bg-orange-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 disabled:opacity-60"
                 type="submit"
                 :disabled="loading"
             >

@@ -72,7 +72,7 @@
             <p class="mt-2 text-sm text-stone-600">Try clearing filters or searching with a shorter phrase.</p>
             <button
                 type="button"
-                class="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-copper-600 px-6 text-sm font-semibold text-white hover:bg-copper-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-700"
+                class="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-orange-600 px-6 text-sm font-semibold text-white shadow-lg shadow-orange-900/25 transition hover:bg-orange-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
                 @click="clearFilters"
             >
                 Reset filters

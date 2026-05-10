@@ -4,10 +4,13 @@
     html {
         color-scheme: light;
         background-color: #fff8f2;
+        /* `clip` (not `hidden`) so position: sticky on descendants still works. */
+        overflow-x: clip;
     }
 
     body {
         background-color: #fff8f2;
+        overflow-x: clip;
     }
 }
 

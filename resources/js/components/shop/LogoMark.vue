@@ -1,32 +1,68 @@
 <template>
-    <!-- Periodic-table tile for copper (Cu, Z=29) — matches classic element-card layout -->
+    <!-- Periodic-table tile for copper (Cu, Z=29). Colors are inline so the
+         gradient/copper tones render even if Tailwind's JIT hasn't (re)built
+         the arbitrary-value utilities. -->
     <div
-        class="flex shrink-0 flex-col rounded-md border-2 border-slate-800 bg-[linear-gradient(165deg,#eef2fc_0%,#dfe8f8_45%,#cdd9ef_100%)] text-slate-900 shadow-[2px_3px_0_rgba(30,41,59,0.25)]"
+        class="flex shrink-0 flex-col overflow-hidden rounded-md border-2"
         :class="compact ? 'h-10 w-10' : 'h-11 w-11'"
+        :style="tileStyle"
         aria-hidden="true"
     >
         <div
-            class="flex justify-between px-[4px] pt-[2px] font-mono font-bold leading-none tracking-tight text-slate-800"
-            :class="compact ? 'text-[7px] px-[3px]' : 'px-[5px] pt-[3px] text-[8px] sm:text-[9px]'"
+            class="flex justify-between font-mono font-bold leading-none tracking-tight"
+            :class="compact ? 'text-[7px] px-[3px] pt-[2px]' : 'px-[5px] pt-[3px] text-[8px] sm:text-[9px]'"
+            :style="{ color: textDeep }"
         >
             <span>29</span>
             <span class="tabular-nums">63.55</span>
         </div>
+
         <div class="flex min-h-0 flex-1 flex-col items-center justify-center pb-[1px]">
-            <span class="font-serif font-bold leading-none tracking-tight text-slate-950" :class="compact ? 'text-[15px]' : 'text-[1.15rem] sm:text-xl'">Cu</span>
+            <span
+                class="font-serif font-bold leading-none tracking-tight"
+                :class="compact ? 'text-[15px]' : 'text-[1.15rem] sm:text-xl'"
+                :style="symbolStyle"
+            >
+                Cu
+            </span>
+
             <span
                 v-if="!compact"
-                class="mt-[1px] text-[7px] font-medium lowercase leading-none text-slate-700 sm:text-[8px]"
-            >copper</span>
+                class="mt-[1px] text-[7px] font-medium lowercase leading-none sm:text-[8px]"
+                :style="{ color: textDeep }"
+            >
+                copper
+            </span>
         </div>
     </div>
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue';
+
+const props = defineProps({
     compact: {
         type: Boolean,
         default: false,
     },
 });
+
+// Authentic metallic-copper palette (reddish-orange, not peach/silver).
+const textDeep = '#3d1c0a';
+
+const tileStyle = computed(() => ({
+    borderColor: '#5a2d12',
+    background:
+        'linear-gradient(160deg, #f4a574 0%, #d97a3c 22%, #b8541f 48%, #e08a4f 70%, #7a3618 100%)',
+    boxShadow: '2px 3px 0 rgba(90, 45, 18, 0.45)',
+    color: '#2b140a',
+}));
+
+const symbolStyle = computed(() => ({
+    color: '#1f0d05',
+    textShadow: '0 1px 0 rgba(255, 200, 150, 0.55)',
+}));
+
+// Suppress unused-prop lint while keeping `compact` reactive in template.
+void props;
 </script>

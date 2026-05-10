@@ -58,7 +58,7 @@
                 <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <button
                         type="button"
-                        class="inline-flex min-h-12 flex-1 items-center justify-center rounded-2xl bg-copper-600 px-8 text-base font-semibold text-white shadow-lg shadow-copper-900/20 transition hover:bg-copper-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-700 disabled:cursor-not-allowed disabled:opacity-60"
+                        class="inline-flex min-h-12 flex-1 items-center justify-center rounded-2xl bg-orange-600 px-8 text-base font-semibold text-white shadow-lg shadow-orange-900/25 transition hover:bg-orange-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
                         disabled
                         aria-describedby="cart-note"
                     >

@@ -73,7 +73,7 @@
                     </RouterLink>
                     <button
                         type="button"
-                        class="hidden rounded-xl bg-copper-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-copper-950/40 transition hover:bg-copper-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-300 sm:inline-flex"
+                        class="hidden rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-900/25 transition hover:bg-orange-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 sm:inline-flex"
                         @click="logout"
                     >
                         Log out
@@ -87,7 +87,7 @@
                         Log in
                     </RouterLink>
                     <RouterLink
-                        class="hidden rounded-xl bg-copper-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-copper-950/40 transition hover:bg-copper-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-300 sm:inline-flex"
+                        class="hidden rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-900/25 transition hover:bg-orange-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 sm:inline-flex"
                         to="/register"
                     >
                         Join
@@ -131,65 +131,88 @@
             </form>
         </div>
 
-        <Transition
-            enter-active-class="transition duration-200 ease-out"
-            enter-from-class="opacity-0"
-            enter-to-class="opacity-100"
-            leave-active-class="transition duration-150 ease-in"
-            leave-from-class="opacity-100"
-            leave-to-class="opacity-0"
-        >
-            <div
-                v-if="menuOpen"
-                id="mobile-nav"
-                class="fixed inset-0 z-40 bg-stone-900/25 backdrop-blur-sm md:hidden"
-                @click.self="menuOpen = false"
+        <!--
+            The mobile menu is teleported to <body> so its `position: fixed`
+            is not affected by ancestor stacking/clipping contexts (the
+            storefront layout wrapper uses `overflow-x: clip` to defend against
+            horizontal-scroll bugs, and `clip` can otherwise turn fixed
+            descendants into in-flow boxes in some browsers).
+        -->
+        <Teleport to="body">
+            <Transition
+                enter-active-class="transition duration-200 ease-out"
+                enter-from-class="opacity-0"
+                enter-to-class="opacity-100"
+                leave-active-class="transition duration-150 ease-in"
+                leave-from-class="opacity-100"
+                leave-to-class="opacity-0"
             >
-                <nav
-                    class="absolute right-0 top-0 flex h-full w-[min(100%,20rem)] flex-col gap-1 border-l border-stone-200 bg-white p-6 pt-20 shadow-2xl"
-                    aria-label="Mobile"
-                    @click.stop
+                <div
+                    v-if="menuOpen"
+                    id="mobile-nav"
+                    class="fixed inset-0 z-[60] bg-stone-900/40 backdrop-blur-sm md:hidden"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Site menu"
+                    @click.self="menuOpen = false"
                 >
-                    <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50" to="/" @click="menuOpen = false">
-                        Home
-                    </RouterLink>
-                    <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50" :to="{ name: 'shop' }" @click="menuOpen = false">
-                        Shop
-                    </RouterLink>
-                    <RouterLink
-                        class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50"
-                        :to="{ name: 'home', hash: '#craft' }"
-                        @click="menuOpen = false"
+                    <nav
+                        class="absolute right-0 top-0 flex h-full w-[min(100%,20rem)] flex-col gap-1 overflow-y-auto border-l border-stone-200 bg-white p-6 pt-20 shadow-2xl"
+                        aria-label="Mobile"
+                        @click.stop
                     >
-                        Craft
-                    </RouterLink>
-                    <RouterLink
-                        class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50"
-                        :to="{ name: 'home', hash: '#contact' }"
-                        @click="menuOpen = false"
-                    >
-                        Contact
-                    </RouterLink>
-                    <hr class="my-2 border-stone-200" />
-                    <template v-if="auth.isAuthenticated">
-                        <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50" to="/account" @click="menuOpen = false">
-                            Account
-                        </RouterLink>
-                        <button type="button" class="rounded-lg px-4 py-3 text-left text-base font-medium text-copper-800 hover:bg-copper-50" @click="logout">
-                            Log out
+                        <button
+                            type="button"
+                            class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+                            aria-label="Close menu"
+                            @click="menuOpen = false"
+                        >
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+                            </svg>
                         </button>
-                    </template>
-                    <template v-else>
-                        <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50" to="/login" @click="menuOpen = false">
-                            Log in
+
+                        <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50" to="/" @click="menuOpen = false">
+                            Home
                         </RouterLink>
-                        <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-copper-800 hover:bg-copper-50" to="/register" @click="menuOpen = false">
-                            Create account
+                        <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50" :to="{ name: 'shop' }" @click="menuOpen = false">
+                            Shop
                         </RouterLink>
-                    </template>
-                </nav>
-            </div>
-        </Transition>
+                        <RouterLink
+                            class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50"
+                            :to="{ name: 'home', hash: '#craft' }"
+                            @click="menuOpen = false"
+                        >
+                            Craft
+                        </RouterLink>
+                        <RouterLink
+                            class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50"
+                            :to="{ name: 'home', hash: '#contact' }"
+                            @click="menuOpen = false"
+                        >
+                            Contact
+                        </RouterLink>
+                        <hr class="my-2 border-stone-200" />
+                        <template v-if="auth.isAuthenticated">
+                            <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50" to="/account" @click="menuOpen = false">
+                                Account
+                            </RouterLink>
+                            <button type="button" class="rounded-lg px-4 py-3 text-left text-base font-medium text-copper-800 hover:bg-copper-50" @click="logout">
+                                Log out
+                            </button>
+                        </template>
+                        <template v-else>
+                            <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50" to="/login" @click="menuOpen = false">
+                                Log in
+                            </RouterLink>
+                            <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-copper-800 hover:bg-copper-50" to="/register" @click="menuOpen = false">
+                                Create account
+                            </RouterLink>
+                        </template>
+                    </nav>
+                </div>
+            </Transition>
+        </Teleport>
     </header>
 </template>
 
@@ -219,7 +242,9 @@ watch(
 );
 
 watch(menuOpen, (open) => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    // Lock vertical scroll only, so we don't override the CSS `overflow-x: clip`
+    // that the layout uses to defend against horizontal-overflow.
+    document.body.style.overflowY = open ? 'hidden' : '';
 });
 
 function goSearch() {

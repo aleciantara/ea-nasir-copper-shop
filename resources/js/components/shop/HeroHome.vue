@@ -4,7 +4,7 @@
         <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_30%,rgba(255,237,213,0.9),transparent_50%)]" />
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-orange-400/45 to-transparent" />
 
-        <div class="relative mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pb-24 lg:pt-28">
+        <div class="relative mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6 lg:px-8 lg:pb-24 lg:pt-28">
             <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
                 <div class="lg:col-span-7">
                     <p class="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-orange-200/90 bg-white/90 px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] text-orange-900 shadow-sm shadow-orange-900/5">
@@ -32,33 +32,13 @@
                             Why this copper
                         </RouterLink>
                     </div>
-                    <dl class="mt-12 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
-                        <div class="rounded-2xl border border-orange-100/90 bg-white/95 p-4 shadow-sm shadow-orange-900/5">
-                            <dt class="text-xs font-medium uppercase tracking-wider text-stone-500">Metal</dt>
-                            <dd class="mt-1 text-base font-semibold text-stone-900 sm:text-lg">Fine · trade · vessel</dd>
-                        </div>
-                        <div class="rounded-2xl border border-orange-100/90 bg-white/95 p-4 shadow-sm shadow-orange-900/5">
-                            <dt class="text-xs font-medium uppercase tracking-wider text-stone-500">Finish</dt>
-                            <dd class="mt-1 text-base font-semibold text-stone-900 sm:text-lg">Hammered &amp; brushed</dd>
-                        </div>
-                        <div class="rounded-2xl border border-orange-100/90 bg-white/95 p-4 shadow-sm shadow-orange-900/5">
-                            <dt class="text-xs font-medium uppercase tracking-wider text-stone-500">Shipping</dt>
-                            <dd class="mt-1 text-base font-semibold text-stone-900 sm:text-lg">Archaeologically packed*</dd>
-                        </div>
-                        <div class="rounded-2xl border border-orange-100/90 bg-white/95 p-4 shadow-sm shadow-orange-900/5">
-                            <dt class="text-xs font-medium uppercase tracking-wider text-stone-500">Care</dt>
-                            <dd class="mt-1 text-base font-semibold text-stone-900 sm:text-lg">Guides included</dd>
-                        </div>
-                    </dl>
-                    <p class="mt-5 text-xs text-stone-500">*Actually courier-safe cardboard — but the sentiment is Mesopotamian.</p>
                 </div>
 
                 <div class="relative lg:col-span-5">
                     <div class="relative mx-auto max-w-sm lg:max-w-none">
                         <div class="overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-xl shadow-orange-900/10 ring-1 ring-orange-200/60">
                             <img
-                                src="/images/hero-ea-nasir-monument.svg"
-                                alt="Stylized monument illustration: robed figure with ingots and tablet, captioned as an imagined Ea-nasir of Ur"
+                                src="https://static.wikia.nocookie.net/pdsh/images/f/f4/Standing_male_worshiper_MET_DT850.jpg/revision/latest/scale-to-width-down/1200?cb=20250318113917"
                                 width="520"
                                 height="640"
                                 class="h-auto w-full object-cover"
@@ -66,8 +46,8 @@
                             />
                         </div>
                         <p class="mt-3 text-center text-xs leading-snug text-stone-600 lg:text-left">
-                            <strong class="font-medium text-stone-800">“Statue” of Ea-nasir</strong>
-                            — no portrait survives from antiquity; this is a playful monument-style illustration of Ur’s best-known copper merchant.
+                           <strong class="font-medium text-stone-800">Ea-nasir, probably</strong>
+                                — no authentic portrait survives, so this ancient Mesopotamian gentleman has been promoted to honorary copper merchant.
                         </p>
                     </div>
                 </div>

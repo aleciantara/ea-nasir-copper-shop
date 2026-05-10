@@ -8,9 +8,6 @@
                 <div>
                     <h2 id="tablet-testimonials-heading" class="text-xs font-semibold uppercase tracking-[0.22em] text-orange-900">Customer reviews</h2>
                     <p class="mt-1.5 text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl">Voices from the quay</p>
-                    <p class="mt-1 max-w-xl text-sm leading-snug text-stone-600">
-                        Short shop-style ratings — the Nanni complaint shows up first for historical flavor.
-                    </p>
                 </div>
                 <div class="flex shrink-0 items-center justify-center gap-2 sm:justify-end">
                     <button
@@ -97,7 +94,6 @@
                             <p class="mt-3 flex-1 text-sm leading-relaxed text-stone-700">
                                 {{ r.text }}
                             </p>
-                            <p class="mt-3 text-[11px] text-stone-400">{{ r.footnote }}</p>
                         </div>
                     </article>
                 </div>
@@ -132,7 +128,6 @@ const reviews = [
         rating: 1,
         reply: false,
         text: 'Tell Ea-nasir: worst copper on the canal. Took my silver, sent scrap that bends like reed. Messenger got attitude at the warehouse. One star — see you at the complaint office.',
-        footnote: 'Inspired by the Old Babylonian “complaint tablet” story',
     },
     {
         id: 2,
@@ -142,7 +137,6 @@ const reviews = [
         rating: null,
         reply: true,
         text: 'Thank you for your tablet. Metal leaves our yard sound; travel dings happen. Fresh ingots restock weekly. House policy: exchanges when the boat arrives — refunds invent time travel.',
-        footnote: 'Totally normal seller energy · Ur quarter',
     },
     {
         id: 3,
@@ -152,7 +146,6 @@ const reviews = [
         rating: 5,
         reply: false,
         text: 'Weights matched the tally on the tag. Driver dropped at the quay on time. If Nanni scared you off — ignore the drama. This house ships.',
-        footnote: 'Would order ingots again',
     },
     {
         id: 4,
@@ -162,7 +155,6 @@ const reviews = [
         rating: 3,
         reply: false,
         text: 'Kettle heats even. Packing smelled like old fish and optimism. Three stars until someone audits the straw.',
-        footnote: 'Delivery: reed boat + attitude',
     },
     {
         id: 5,
@@ -172,7 +164,6 @@ const reviews = [
         rating: null,
         reply: true,
         text: 'Ardi-Nanna — that straw is authentic Mesopotamian cushioning. Complimentary. Copper still premium; nose adjustments available at no charge.',
-        footnote: 'Written with love · seals optional',
     },
     {
         id: 6,
@@ -182,7 +173,6 @@ const reviews = [
         rating: 5,
         reply: false,
         text: 'Almost skipped because of the one-star clay influencer. Glad I didn’t — cauldron is thick, handle rivets hold, wife stopped yelling.',
-        footnote: 'Ignore ancient negativity · buy the pot',
     },
 ];
 
