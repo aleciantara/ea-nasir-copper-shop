@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <defs>
+    <linearGradient id="m" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4b08f"/>
+      <stop offset="100%" style="stop-color:#6e4229"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="#fff9f0"/>
+  <text x="450" y="92" text-anchor="middle" fill="#5a361f" font-family="Georgia,serif" font-size="28">Long skimmer</text>
+  <ellipse cx="520" cy="420" rx="180" ry="60" fill="url(#m)" stroke="#3f2515" stroke-width="3" transform="rotate(-15 520 420)"/>
+  <path d="M 340 460 L 180 620" stroke="#5a361f" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="180" cy="620" r="14" fill="#4a280f"/>
+</svg>

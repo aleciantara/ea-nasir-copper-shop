@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <defs>
+    <radialGradient id="mir" cx="45%" cy="40%" r="50%">
+      <stop offset="0%" style="stop-color:#fff8ee"/>
+      <stop offset="70%" style="stop-color:#c08c65"/>
+      <stop offset="100%" style="stop-color:#5a361f"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="900" fill="#ede4dc"/>
+  <text x="450" y="92" text-anchor="middle" fill="#3f2515" font-family="Georgia,serif" font-size="28">Polished disk mirror</text>
+  <circle cx="450" cy="480" r="200" fill="url(#mir)" stroke="#4a280f" stroke-width="6"/>
+  <circle cx="430" cy="450" r="40" fill="#ffffff" opacity="0.35"/>
+  <rect x="435" y="680" width="30" height="120" rx="6" fill="#6e4229"/>
+</svg>

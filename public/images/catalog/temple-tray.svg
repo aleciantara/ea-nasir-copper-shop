@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <defs>
+    <linearGradient id="tr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ead6c4"/>
+      <stop offset="50%" style="stop-color:#a86f48"/>
+      <stop offset="100%" style="stop-color:#5a361f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="#faf6f0"/>
+  <text x="450" y="95" text-anchor="middle" fill="#3f2515" font-family="Georgia,serif" font-size="28">Merchants tray</text>
+  <rect x="180" y="400" width="540" height="220" rx="24" fill="url(#tr)" stroke="#3f2515" stroke-width="4"/>
+  <rect x="210" y="430" width="480" height="160" rx="12" fill="none" stroke="#8b5a3c" stroke-width="2" opacity="0.6"/>
+  <path d="M 160 420 Q 180 380 220 400" fill="none" stroke="#5a361f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 740 420 Q 720 380 680 400" fill="none" stroke="#5a361f" stroke-width="12" stroke-linecap="round"/>
+</svg>

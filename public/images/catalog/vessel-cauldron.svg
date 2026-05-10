@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <defs>
+    <radialGradient id="bowl" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" style="stop-color:#d4b08f"/>
+      <stop offset="60%" style="stop-color:#8b5a3c"/>
+      <stop offset="100%" style="stop-color:#4a280f"/>
+    </radialGradient>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fff9f0"/>
+      <stop offset="100%" style="stop-color:#ead6c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#sky)"/>
+  <text x="450" y="90" text-anchor="middle" fill="#5a361f" font-family="Georgia,serif" font-size="28">Vessel · hearth cauldron</text>
+  <ellipse cx="450" cy="540" rx="280" ry="120" fill="url(#bowl)" stroke="#3f2515" stroke-width="4"/>
+  <ellipse cx="450" cy="480" rx="260" ry="90" fill="#c08c65" stroke="#3f2515" stroke-width="3" opacity="0.9"/>
+  <path d="M 200 520 Q 450 380 700 520" fill="none" stroke="#5a361f" stroke-width="14" stroke-linecap="round"/>
+  <rect x="430" y="220" width="40" height="120" rx="6" fill="#6e4229"/>
+</svg>

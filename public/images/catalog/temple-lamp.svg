@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <defs>
+    <linearGradient id="fl" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffecd2"/>
+      <stop offset="100%" style="stop-color:#fffef8"/>
+    </linearGradient>
+    <linearGradient id="br" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4b08f"/>
+      <stop offset="100%" style="stop-color:#6e4229"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="#f6eee6"/>
+  <text x="450" y="88" text-anchor="middle" fill="#5a361f" font-family="Georgia,serif" font-size="28">Pierced copper lamp</text>
+  <path d="M 350 620 L 380 420 L 520 420 L 550 620 Z" fill="url(#br)" stroke="#3f2515" stroke-width="3"/>
+  <ellipse cx="450" cy="420" rx="90" ry="28" fill="#8b5a3c" stroke="#3f2515" stroke-width="2"/>
+  <circle cx="450" cy="380" r="28" fill="url(#fl)" stroke="#c08c65" stroke-width="2"/>
+  <path d="M 420 350 Q 450 300 480 350" fill="none" stroke="#ffcc66" stroke-width="3" opacity="0.8"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <defs>
+    <radialGradient id="dish" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" style="stop-color:#f6eee6"/>
+      <stop offset="40%" style="stop-color:#c08c65"/>
+      <stop offset="100%" style="stop-color:#6e4229"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="900" fill="#faf6f0"/>
+  <text x="450" y="95" text-anchor="middle" fill="#5a361f" font-family="Georgia,serif" font-size="28">Offering basin</text>
+  <ellipse cx="450" cy="480" rx="320" ry="140" fill="url(#dish)" stroke="#3f2515" stroke-width="3"/>
+  <ellipse cx="450" cy="460" rx="280" ry="100" fill="none" stroke="#8b5a3c" stroke-width="2" opacity="0.7"/>
+  <ellipse cx="450" cy="440" rx="220" ry="70" fill="#2a190f" opacity="0.08"/>
+</svg>

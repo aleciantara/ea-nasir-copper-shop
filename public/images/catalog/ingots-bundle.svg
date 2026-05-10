@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#faf6f0"/>
+      <stop offset="100%" style="stop-color:#d4b08f"/>
+    </linearGradient>
+    <linearGradient id="ing" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6e4229"/>
+      <stop offset="100%" style="stop-color:#a86f48"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <text x="450" y="110" text-anchor="middle" fill="#3f2515" font-family="Georgia,serif" font-size="26">Trade bundle · weighed</text>
+  <g transform="translate(450 420)">
+    <rect x="-180" y="-40" width="360" height="80" rx="6" fill="url(#ing)" stroke="#2a190f" stroke-width="2" transform="rotate(-8)"/>
+    <rect x="-170" y="60" width="340" height="75" rx="6" fill="url(#ing)" stroke="#2a190f" stroke-width="2" transform="rotate(5)"/>
+    <rect x="-160" y="160" width="320" height="70" rx="6" fill="url(#ing)" stroke="#2a190f" stroke-width="2" transform="rotate(-3)"/>
+  </g>
+</svg>

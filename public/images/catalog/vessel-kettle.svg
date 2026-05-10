@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <defs>
+    <linearGradient id="k" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ead6c4"/>
+      <stop offset="100%" style="stop-color:#b8896a"/>
+    </linearGradient>
+    <linearGradient id="cu" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a86f48"/>
+      <stop offset="100%" style="stop-color:#5a361f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#k)"/>
+  <text x="450" y="100" text-anchor="middle" fill="#3f2515" font-family="Georgia,serif" font-size="28">Deep kettle · brewery</text>
+  <path d="M 280 520 L 280 380 Q 280 300 450 280 Q 620 300 620 380 L 620 520 Q 620 600 450 640 Q 280 600 280 520 Z" fill="url(#cu)" stroke="#2a190f" stroke-width="4"/>
+  <rect x="430" y="160" width="40" height="140" rx="8" fill="#6e4229" stroke="#2a190f" stroke-width="2"/>
+  <path d="M 620 420 Q 720 400 760 460" fill="none" stroke="#5a361f" stroke-width="10" stroke-linecap="round"/>
+</svg>
