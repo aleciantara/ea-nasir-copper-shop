@@ -8,14 +8,7 @@
         :style="tileStyle"
         aria-hidden="true"
     >
-        <div
-            class="flex justify-between font-mono font-bold leading-none tracking-tight"
-            :class="compact ? 'text-[7px] px-[3px] pt-[2px]' : 'px-[5px] pt-[3px] text-[8px] sm:text-[9px]'"
-            :style="{ color: textDeep }"
-        >
-            <span>29</span>
-            <span class="tabular-nums">63.55</span>
-        </div>
+
 
         <div class="flex min-h-0 flex-1 flex-col items-center justify-center pb-[1px]">
             <span
@@ -26,13 +19,6 @@
                 Cu
             </span>
 
-            <span
-                v-if="!compact"
-                class="mt-[1px] text-[7px] font-medium lowercase leading-none sm:text-[8px]"
-                :style="{ color: textDeep }"
-            >
-                copper
-            </span>
         </div>
     </div>
 </template>

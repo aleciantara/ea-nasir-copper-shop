@@ -1,45 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Favicon for Ea-nasir Copper.
-  Periodic-table tile for copper (Cu, atomic number 29) rendered in
-  authentic metallic copper tones.
--->
+<!-- Favicon for Ea-nasir Copper: the copper symbol on a flat copper tile. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-    <defs>
-        <linearGradient id="copperFill" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%"   stop-color="#f4a574"/>
-            <stop offset="22%"  stop-color="#d97a3c"/>
-            <stop offset="48%"  stop-color="#b8541f"/>
-            <stop offset="70%"  stop-color="#e08a4f"/>
-            <stop offset="100%" stop-color="#7a3618"/>
-        </linearGradient>
-        <linearGradient id="copperHighlight" x1="0" y1="0" x2="1" y2="0.6">
-            <stop offset="0%"   stop-color="#fff" stop-opacity="0.55"/>
-            <stop offset="55%"  stop-color="#fff" stop-opacity="0"/>
-        </linearGradient>
-    </defs>
-
-    <rect x="3" y="3" width="58" height="58" rx="10" ry="10"
-          fill="url(#copperFill)" stroke="#5a2d12" stroke-width="3"/>
-
-    <rect x="3" y="3" width="58" height="22" rx="10" ry="10"
-          fill="url(#copperHighlight)"/>
-
-    <text x="9" y="17"
-          font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
-          font-size="10" font-weight="700" fill="#3d1c0a">29</text>
-
-    <text x="55" y="17" text-anchor="end"
-          font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
-          font-size="9" font-weight="700" fill="#3d1c0a">63.55</text>
-
-    <text x="32" y="48" text-anchor="middle"
-          font-family="ui-serif, Georgia, 'Times New Roman', serif"
-          font-size="30" font-weight="700" fill="#1f0d05"
-          style="paint-order: stroke; stroke: rgba(255,200,150,0.4); stroke-width: 0.6">Cu</text>
-
-    <text x="32" y="58" text-anchor="middle"
-          font-family="ui-sans-serif, system-ui, sans-serif"
-          font-size="6" font-weight="500" fill="#3d1c0a"
-          letter-spacing="0.5">copper</text>
+    <rect width="64" height="64" rx="12" fill="#c2410c"/>
+    <text x="32" y="43"
+          text-anchor="middle"
+          font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="30" font-weight="600" fill="#fff8f2">Cu</text>
 </svg>
