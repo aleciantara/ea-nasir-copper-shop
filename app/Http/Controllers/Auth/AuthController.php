@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\Rules\Password as PasswordRule;
@@ -22,7 +23,7 @@ class AuthController extends Controller
             'phone' => ['nullable', 'string', 'max:50'],
         ]);
 
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = User::query()->create([
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -50,7 +51,7 @@ class AuthController extends Controller
             'device_name' => ['sometimes', 'string', 'max:255'],
         ]);
 
-        /** @var \App\Models\User|null $user */
+        /** @var User|null $user */
         $user = User::query()->where('email', $validated['email'])->first();
 
         if (! $user || ! Hash::check($validated['password'], $user->password)) {
@@ -69,6 +70,8 @@ class AuthController extends Controller
 
         $token = $user->createToken($deviceName)->plainTextToken;
 
+        $this->establishWebSession($request, $user);
+
         return response()->json([
             'token' => $token,
             'token_type' => 'Bearer',
@@ -80,6 +83,13 @@ class AuthController extends Controller
     {
         $request->user()?->currentAccessToken()?->delete();
 
+        Auth::guard('web')->logout();
+
+        if ($request->hasSession()) {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
+
         return response()->json([
             'message' => 'Logged out.',
         ]);
@@ -87,9 +97,29 @@ class AuthController extends Controller
 
     public function me(Request $request): JsonResponse
     {
+        /** @var User|null $user */
+        $user = $request->user()?->loadMissing(['roles']);
+
+        if ($user) {
+            $this->establishWebSession($request, $user);
+        }
+
         return response()->json([
-            'user' => $request->user()?->loadMissing(['roles']),
+            'user' => $user,
         ]);
+    }
+
+    /**
+     * Filament admin uses the web guard; SPA login issues Sanctum tokens.
+     * Keep both in sync so staff can reach /admin after signing in on the storefront.
+     */
+    private function establishWebSession(Request $request, User $user): void
+    {
+        Auth::guard('web')->login($user);
+
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+        }
     }
 
     public function forgotPassword(Request $request): JsonResponse

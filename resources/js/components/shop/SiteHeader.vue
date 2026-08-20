@@ -65,6 +65,13 @@
                 </RouterLink>
 
                 <template v-if="auth.isAuthenticated">
+                    <a
+                        v-if="auth.isStaff"
+                        href="/admin"
+                        class="hidden rounded-xl border border-copper-300 bg-copper-50 px-3 py-2 text-sm font-medium text-copper-900 transition hover:bg-copper-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-500 sm:inline-flex"
+                    >
+                        Admin
+                    </a>
                     <RouterLink
                         class="hidden rounded-xl px-3 py-2 text-sm font-medium text-stone-700 hover:bg-copper-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-500 sm:inline-flex"
                         to="/account"
@@ -194,6 +201,14 @@
                         </RouterLink>
                         <hr class="my-2 border-stone-200" />
                         <template v-if="auth.isAuthenticated">
+                            <a
+                                v-if="auth.isStaff"
+                                href="/admin"
+                                class="rounded-lg px-4 py-3 text-base font-medium text-copper-800 hover:bg-copper-50"
+                                @click="menuOpen = false"
+                            >
+                                Admin dashboard
+                            </a>
                             <RouterLink class="rounded-lg px-4 py-3 text-base font-medium text-stone-900 hover:bg-copper-50" to="/account" @click="menuOpen = false">
                                 Account
                             </RouterLink>

@@ -2,30 +2,34 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[Fillable([
+    'category_id',
+    'name',
+    'slug',
+    'sku',
+    'barcode',
+    'description',
+    'price',
+    'cost',
+    'stock_qty',
+    'min_stock',
+    'weight_gram',
+    'copper_grade',
+    'image_url',
+    'featured',
+    'is_active',
+])]
 class Product extends Model
 {
-    #[Fillable([
-        'category_id',
-        'name',
-        'slug',
-        'sku',
-        'barcode',
-        'description',
-        'price',
-        'cost',
-        'stock_qty',
-        'min_stock',
-        'weight_gram',
-        'copper_grade',
-        'image_url',
-        'featured',
-        'is_active',
-    ])]
+    /** @use HasFactory<ProductFactory> */
+    use HasFactory;
 
     protected function casts(): array
     {

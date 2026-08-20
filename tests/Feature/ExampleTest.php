@@ -45,3 +45,38 @@ it('allows managers to access manager-only api routes', function () {
         ->assertOk()
         ->assertJsonPath('ok', true);
 });
+
+it('establishes a web session when logging in via the api', function () {
+    $this->seed(RoleSeeder::class);
+
+    /** @var User $manager */
+    $manager = User::factory()->create([
+        'email' => 'manager.test@example.com',
+    ]);
+    $manager->assignRole('manager');
+
+    $this->postJson('/api/auth/login', [
+        'email' => 'manager.test@example.com',
+        'password' => 'password',
+    ])->assertOk();
+
+    $this->assertAuthenticatedAs($manager, 'web');
+});
+
+it('establishes a web session when calling me with a bearer token', function () {
+    $this->seed(RoleSeeder::class);
+
+    /** @var User $manager */
+    $manager = User::factory()->create([
+        'email' => 'manager.test@example.com',
+    ]);
+    $manager->assignRole('manager');
+
+    $token = $manager->createToken('test')->plainTextToken;
+
+    $this->withHeader('Authorization', 'Bearer '.$token)
+        ->getJson('/api/auth/me')
+        ->assertOk();
+
+    $this->assertAuthenticatedAs($manager, 'web');
+});

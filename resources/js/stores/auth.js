@@ -9,6 +9,11 @@ export const useAuthStore = defineStore('auth', {
     getters: {
         isAuthenticated: (state) => Boolean(state.user),
         roles: (state) => state.user?.roles?.map((r) => r.name) ?? [],
+        isStaff: (state) => {
+            const staffRoles = ['manager', 'super-admin'];
+
+            return (state.user?.roles?.map((r) => r.name) ?? []).some((role) => staffRoles.includes(role));
+        },
     },
     actions: {
         async bootstrap() {

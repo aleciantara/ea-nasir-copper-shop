@@ -44,6 +44,7 @@
 <script setup>
 import { reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { goToAdminDashboard } from '../lib/admin';
 import { useAuthStore } from '../stores/auth';
 
 const auth = useAuthStore();
@@ -69,8 +70,15 @@ async function submit() {
             device_name: 'spa',
         });
 
-        const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/account';
-        await router.push(redirect);
+        const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : null;
+
+        if (redirect) {
+            await router.push(redirect);
+        } else if (auth.isStaff) {
+            goToAdminDashboard();
+        } else {
+            await router.push('/account');
+        }
     } catch (e) {
         error.value = e?.response?.data?.message || 'Login failed.';
     } finally {
