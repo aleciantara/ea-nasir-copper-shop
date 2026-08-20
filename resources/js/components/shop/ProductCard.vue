@@ -29,7 +29,7 @@
             </h2>
             <p v-if="product.copper_grade" class="mt-2 text-xs text-stone-500">{{ product.copper_grade }} · {{ weightLabel }}</p>
             <div class="mt-auto flex items-end justify-between pt-4">
-                <p class="text-lg font-semibold tabular-nums text-stone-900">{{ product.price_formatted }}</p>
+                <ShekelPrice :amount="product.price" />
                 <span
                     class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-copper-50 text-stone-600 transition group-hover:border-copper-400 group-hover:bg-copper-600 group-hover:text-white"
                     aria-hidden="true"
@@ -46,6 +46,7 @@
 <script setup>
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
+import ShekelPrice from './ShekelPrice.vue';
 
 const props = defineProps({
     product: {

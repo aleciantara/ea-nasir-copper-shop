@@ -35,7 +35,12 @@
             <div>
                 <p class="text-sm font-medium uppercase tracking-wider text-copper-800">{{ product.category?.name }}</p>
                 <h1 class="mt-2 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">{{ product.name }}</h1>
-                <p class="mt-6 text-4xl font-semibold tabular-nums text-stone-900">{{ product.price_formatted }}</p>
+                <div class="mt-6">
+                    <ShekelPrice :amount="product.price" size="lg" />
+                    <p v-if="product.price_grains" class="mt-2 text-sm text-stone-500">
+                        {{ product.price_grains }} barley grains by the temple weight
+                    </p>
+                </div>
                 <dl class="mt-8 grid gap-4 border-y border-stone-200 py-8 text-sm sm:grid-cols-2">
                     <div>
                         <dt class="text-stone-500">SKU</dt>
@@ -82,6 +87,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
+import ShekelPrice from '../components/shop/ShekelPrice.vue';
 import { fetchProduct } from '../api/shop';
 
 const route = useRoute();

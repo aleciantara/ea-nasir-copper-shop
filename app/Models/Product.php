@@ -54,4 +54,21 @@ class Product extends Model
     {
         return $query->where('featured', true);
     }
+
+    /**
+     * One silver shekel = 180 barley grains (še) by the temple weight.
+     */
+    public function priceInGrains(): int
+    {
+        return (int) round((float) $this->price * 180);
+    }
+
+    public function formattedShekelPrice(): string
+    {
+        $amount = (float) $this->price;
+        $formatted = number_format($amount, 2, '.', '');
+        $unit = abs($amount - 1.0) < 0.005 ? 'shekel' : 'shekels';
+
+        return $formatted.' '.$unit;
+    }
 }

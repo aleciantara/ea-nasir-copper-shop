@@ -35,21 +35,13 @@
                 </div>
 
                 <div class="relative lg:col-span-5">
-                    <div class="relative mx-auto max-w-sm lg:max-w-none">
-                        <div class="overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-xl shadow-orange-900/10 ring-1 ring-orange-200/60">
-                            <img
-                                src="https://static.wikia.nocookie.net/pdsh/images/f/f4/Standing_male_worshiper_MET_DT850.jpg/revision/latest/scale-to-width-down/1200?cb=20250318113917"
-                                width="520"
-                                height="640"
-                                class="h-auto w-full object-cover"
-                                loading="eager"
-                            />
-                        </div>
-                        <p class="mt-3 text-center text-xs leading-snug text-stone-600 lg:text-left">
-                           <strong class="font-medium text-stone-800">Ea-nasir, probably</strong>
-                                — no authentic portrait survives, so this ancient Mesopotamian gentleman has been promoted to honorary copper merchant.
-                        </p>
+                    <div class="relative mx-auto aspect-[4/5] max-w-sm lg:max-w-none">
+                        <HeroCopperMan />
                     </div>
+                    <p class="mt-3 text-center text-xs leading-snug text-stone-600 lg:text-left">
+                       <strong class="font-medium text-stone-800">Ea-nasir, probably</strong>
+                            — no authentic portrait survives, so this ancient Mesopotamian gentleman has been promoted to honorary copper merchant.
+                    </p>
                 </div>
             </div>
         </div>
@@ -58,4 +50,5 @@
 
 <script setup>
 import { RouterLink } from 'vue-router';
+import HeroCopperMan from './HeroCopperMan.vue';
 </script>
